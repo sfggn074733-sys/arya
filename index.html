@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aryacığımmm ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* ŞİFRE */
+#login {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: #ff758c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+/* CHAT */
+.chat {
+  max-width: 600px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  height: 300px;        /* EKLEDİK */
+  overflow-y: auto;     /* EKLEDİK */
+}
+
+.message {
+  max-width: 70%;
+  padding: 10px;
+  border-radius: 15px;
+  word-wrap: break-word;
+}
+
+.me {
+  align-self: flex-end;
+  background: #4caf50;
+  color: white;
+}
+
+.other {
+  align-self: flex-start;
+  background: white;
+  color: black;
+}
+
+.message b {
+  display: block;
+  font-size: 0.8em;
+  opacity: 0.7;
+}
+
+.deleteBtn {
+  margin-top: 5px;
+  font-size: 12px;
+  background: red;
+  color: white;
+  border-radius: 8px;
+  padding: 5px 10px;
+}
+
+/* DİĞER */
+.container {
+  padding: 20px;
+  display: none;
+}
+
+.gallery {
+  display: flex;
+  overflow-x: auto;
+  gap: 15px;
+  padding: 15px;
+}
+
+.gallery img {
+  width: 260px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+#animatedText {
+  font-size: 1.5em;
+  margin-top: 20px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -10px;
+  animation: floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-100vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ŞİFRE -->
+<div id="login">
+  <h2>Şifre gir bakalım tatlış❤️</h2>
+  <input type="password" id="password" placeholder="Şifre">
+  <button id="loginBtn">Giriş</button>
+</div>
+
+<!-- ANA -->
+<div class="container" id="main">
+
+  <h1>Kanaryammm ❤️</h1>
+  <button onclick="changeName()">İsmi değiştir 😛</button>
+
+  <p id="animatedText"></p>
+
+  <!-- GALERİ -->
+  <div class="gallery">
+    <img src="foto1.jpg">
+    <img src="foto2.jpg">
+    <img src="foto3.jpg">
+    <img src="foto4.jpg">
+    <img src="foto5.jpg">
+    <img src="foto6.jpg">
+    <img src="foto7.jpg">
+    <img src="foto8.jpg">
+    <img src="foto9.jpg">
+    <img src="foto10.jpg">
+  </div>
+<h2>Bizim Notlarımız 💌</h2>
+
+<div id="notesApp">
+  <input type="text" id="noteInput" placeholder="Bir şey yaz..." />
+  <button onclick="addNote()">Ekle</button>
+
+  <div id="notesList" class="chat"></div>
+</div>
+
+  <h2 id="time"></h2>
+
+<a href="https://www.google.com/maps/place/Marmaris+19+Mayıs+Gençlik+Meydanı/@36.8548726,28.2678585,17z/data=!4m14!1m7!3m6!1s0x14bfbdc359b823d9:0x1a13dea8462910!2sMarmaris+19+Mayıs+Gençlik+Meydanı!8m2!3d36.8548726!4d28.2704334!16s%2Fg%2F11fx8_08_9!3m5!1s0x14bfbdc359b823d9:0x1a13dea8462910!8m2!3d36.8548726!4d28.2704334!16s%2Fg%2F11fx8_08_9?entry=ttu&g_ep=EgoyMDI2MDQxNS4wIKXMDSoASAFQAw%3D%3D" target="_blank">
+  İlk buluştuğumuz yer 📍😛😛
+</a>
+</div>
+
+<script type="module">
+
+// 🔥 LOGIN
+window.addEventListener("DOMContentLoaded", () => {
+
+  const loginBtn = document.getElementById("loginBtn");
+  const passwordInput = document.getElementById("password");
+
+  loginBtn.addEventListener("click", () => {
+    if (passwordInput.value === "evlenelim") {
+      document.getElementById("login").style.display = "none";
+      document.getElementById("main").style.display = "block";
+    } else {
+      alert("Yanlış şifre!");
+    }
+  });
+
+  passwordInput.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") loginBtn.click();
+  });
+
+});
+
+// 🔥 USERNAME
+let username = localStorage.getItem("username");
+
+while (!username || username.trim() === "") {
+  username = prompt("Adını yaz 😛");
+  if (username === null) username = "";
+  username = username.trim();
+}
+
+localStorage.setItem("username", username);
+
+// 🔥 FIREBASE
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCcsAKzKlQeP3bOJeYJwqnhF0W1BrxNr4",
+  authDomain: "ask-notlar.firebaseapp.com",
+  projectId: "ask-notlar",
+  storageBucket: "ask-notlar.firebasestorage.app",
+  messagingSenderId: "432276182538",
+  appId: "1:432276182538:web:e2bc3428e85f6fc42731f3"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const notesRef = collection(db, "notes");
+
+// 🔥 YAZI
+const text = "Seni asla bilemeyeceğin kadar çok seviyorum ❤️";
+let i = 0;
+
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("animatedText").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 70);
+  }
+}
+
+// 🔥 SAYAÇ
+const startDate = new Date(2025, 11, 21, 15, 10, 0);
+
+function updateTime() {
+  const now = new Date();
+  const diff = now - startDate;
+
+  const days = Math.floor(Math.abs(diff) / (1000*60*60*24));
+  const hours = Math.floor((Math.abs(diff) / (1000*60*60)) % 24);
+  const minutes = Math.floor((Math.abs(diff) / (1000*60)) % 60);
+  const seconds = Math.floor((Math.abs(diff) / 1000) % 60);
+
+  document.getElementById("time").innerText =
+    days + " gün " + hours + " saat " + minutes + " dakika " + seconds + " saniye ❤️";
+}
+
+setInterval(updateTime, 1000);
+updateTime();
+
+// 🔥 NOT EKLE
+window.addNote = async function () {
+  const input = document.getElementById("noteInput");
+  const note = input.value.trim();
+
+  if (note === "") return;
+
+  await addDoc(notesRef, {
+    text: note,
+    time: Date.now(),
+    user: username
+  });
+
+  input.value = "";
+};
+
+// 🔥 CANLI GÖSTER
+onSnapshot(notesRef, (snapshot) => {
+  const list = document.getElementById("notesList");
+  list.innerHTML = "";
+
+  snapshot.forEach((item) => {
+    const div = document.createElement("div");
+    const data = item.data();
+    const isMe = data.user === username;
+
+    div.className = "message " + (isMe ? "me" : "other");
+
+    div.innerHTML = `
+      <b>${data.user}</b>
+      ${data.text}
+      ${isMe ? `<button onclick="deleteNote('${item.id}')">Sil</button>` : ""}
+    `;
+
+    list.appendChild(div);
+  });
+
+  list.scrollTop = list.scrollHeight;
+});
+
+// 🔥 SİL
+window.deleteNote = async function (id) {
+  await deleteDoc(doc(db, "notes", id));
+};
+
+// 🔥 BAŞLAT
+window.addEventListener("load", () => {
+  typeWriter();
+
+  document.getElementById("noteInput").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") addNote();
+  });
+});
+
+</script>
+</body>
+</html>
